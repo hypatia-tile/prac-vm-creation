@@ -6,8 +6,13 @@ here. Run everything from the root of this repository, inside
 
 ## Download Debian
 
-Debian publishes ready-made disk images. The `nocloud` one is meant to be set
-up by hand at the console, which is what we want.
+We use Debian because it is stable, well documented, and has a large choice of
+ordinary packages through `apt`. Any x86-64 distribution would work.
+
+Debian publishes disk images with the system already installed, so we can skip
+the installer. Most of them are configured from outside at first boot by a tool
+called cloud-init. The `nocloud` image has no cloud-init: you log in at the
+console and set it up by hand, so you see every step.
 
 ```console
 host$ mkdir -p vm/base
@@ -20,6 +25,10 @@ host$ cd ../..
 
 The check must end in `OK`. If not, delete the image and download it again.
 
+The checksum shows that the download is complete and undamaged. It does not
+prove who made the image, because both files come from the same server. For that
+we rely on HTTPS and on Debian's server.
+
 ## Create your disk
 
 ```console
@@ -27,8 +36,18 @@ host$ qemu-img create -f qcow2 -F qcow2 -b base/debian-13-nocloud-amd64.qcow2 vm
 host$ qemu-img info vm/lab.qcow2
 ```
 
-`lab.qcow2` stores only what differs from the downloaded image, its *backing
-file*. It starts tiny and grows as you write, up to 20 GB.
+The output shows a `virtual size` of 20 GiB, which the VM will see, and a `disk
+size` of about 200 KiB, which it uses on your PC.
+
+It is so small because `lab.qcow2` is an *overlay*: it stores only what differs
+from the downloaded image, its *backing file*. When the VM reads something it
+has never changed, QEMU takes it from the backing file. When the VM writes, the
+new data goes into the overlay.
+
+We could copy the image instead, which is simpler. With an overlay, though, the
+original stays untouched, so you can start over in a second, and several VMs can
+share one download. `qcow2` is the QEMU disk format that supports this, and
+snapshots too. A `raw` image supports neither.
 
 **Never change, move or delete the file in `vm/base` while a VM uses it.** Your
 disk is unreadable without it.
@@ -64,7 +83,8 @@ exec qemu-system-x86_64 \
 host$ chmod +x vm/start.sh
 ```
 
-What the options mean:
+QEMU has no settings file of its own: this command *is* the definition of your
+VM. What the options mean:
 
 | Option | Meaning |
 |---|---|
@@ -73,5 +93,18 @@ What the options mean:
 | `-drive …,if=virtio` | your disk, through the fast `virtio` driver |
 | `-nic user,…` | internet access through the host, with no host network setup |
 | `hostfwd=tcp:127.0.0.1:2222-:22` | port 2222 on the host leads to SSH in the VM; `127.0.0.1` keeps other machines out |
+
+### How the network works
+
+With `-nic user`, QEMU acts as a small private router for the VM. The VM gets
+the address `10.0.2.15`, and when it opens a connection, QEMU opens it on the
+host on its behalf, like any ordinary program. That is why it needs neither
+administrator rights nor changes to NixOS.
+
+The price is that nothing can reach the VM from outside unless you forward a
+port, which is what `hostfwd` does for SSH. `ping` to the internet may not work
+either, even when everything else does. The alternative, a *bridge*, gives the
+VM its own address on your network, but needs a system configuration change. We
+do not need that here.
 
 Next: [First boot](03-first-boot.md)
