@@ -14,6 +14,13 @@ the installer. Most of them are configured from outside at first boot by a tool
 called cloud-init. The `nocloud` image has no cloud-init: you log in at the
 console and set it up by hand, so you see every step.
 
+The address below comes from Debian's [download page](https://www.debian.org/distrib/):
+under "Use a Debian cloud image", it is the 64-bit AMD/Intel qcow2 link for "a
+local QEMU virtual machine". The
+[image index](https://cloud.debian.org/images/cloud/) describes each kind of
+image, and the [`trixie/latest` directory](https://cloud.debian.org/images/cloud/trixie/latest/)
+holds the files, including the checksums. `trixie` is the name of Debian 13.
+
 ```console
 host$ mkdir -p vm/base
 host$ cd vm/base
