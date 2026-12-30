@@ -19,6 +19,8 @@ to a change in a file, and **before writing it**:
      there is one;
    - **What should change:** which guide, and how;
    - **Done when:** how to tell that it is finished.
+
+   Give it exactly one label, as defined in [Issue labels](#issue-labels).
 2. **Make the change**, and only what the issue covers. If something else turns
    up, file another issue for it. If the plan changes, comment on the issue.
 3. **Test the commands you write**, as described below.
@@ -30,6 +32,23 @@ to a change in a file, and **before writing it**:
 
 If an issue cannot be filed, for example because `gh` is not logged in, stop
 and tell the owner instead of writing files without one.
+
+### Issue labels
+
+The label says what kind of work the issue is. Take the first one that fits:
+
+| Label | The issue is about |
+|---|---|
+| `question` | something the owner must decide before work can start |
+| `workflow` | how the repository is run: `AGENTS.md`, hooks, labels |
+| `bug` | a guide that is wrong: a step fails, or its result differs from the text |
+| `enhancement` | something the guides do not cover yet: a new guide, section or environment |
+| `documentation` | a guide that is correct but unclear, incomplete or badly ordered |
+
+When a `question` is decided, replace its label with the one for the work that
+follows, or close the issue if there is none. Name the guide in the title, such
+as "Guide 3: …", when the issue is about one. Do not create a new label without
+the owner's agreement.
 
 ### The commit hook
 
