@@ -31,6 +31,18 @@ to a change in a file, and **before writing it**:
 If an issue cannot be filed, for example because `gh` is not logged in, stop
 and tell the owner instead of writing files without one.
 
+### The commit hook
+
+`.githooks/commit-msg` refuses a commit without a `Refs #N` or `Closes #N` line.
+Git does not turn it on by itself, so run this once in each clone, and check it
+before the first commit of a session:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+Do not get past a refusal with `--no-verify`. Fix the message instead.
+
 ## Writing the guides
 
 - Write in plain English: files, issues and commit messages.

@@ -1,0 +1,23 @@
+#!/bin/sh
+# Refuse a commit whose message does not refer to an issue (see AGENTS.md).
+# Git passes the path of the file that holds the message as $1.
+
+# Git writes the message of a merge commit, so let it through.
+if git rev-parse --quiet --verify MERGE_HEAD >/dev/null; then
+    exit 0
+fi
+
+if grep -Eq '^(Refs|Closes) #[1-9][0-9]*[[:space:]]*$' "$1"; then
+    exit 0
+fi
+
+cat >&2 <<'EOF'
+commit-msg: this message does not refer to an issue.
+Add one of these on a line of its own, with the issue's number:
+
+    Refs #N      the commit is part of the work
+    Closes #N    the commit finishes it
+
+No issue yet? File one first: gh issue create
+EOF
+exit 1
