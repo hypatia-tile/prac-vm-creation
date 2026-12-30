@@ -65,6 +65,10 @@ Do not get past a refusal with `--no-verify`. Fix the message instead.
 ## Writing the guides
 
 - Write in plain English: files, issues and commit messages.
+- Explain how and why, not only what to type. For the owner, understanding is as
+  important as reaching the goal. Say how a new tool or setting works, why it was
+  chosen, and what the alternatives were. Keep it short, and keep the steps
+  themselves quick to follow.
 - Run commands before documenting them, in a scratch copy outside `vm/`. State
   in the report, and in the issue, anything that was not run.
 - Follow the prompts defined in `README.md`: `host$`, `root@vm#`, `dev@vm$`.
